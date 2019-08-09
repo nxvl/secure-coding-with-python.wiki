@@ -63,34 +63,44 @@ We let the user delete it's account. We don't invalidate the session on user del
 We add a unit test that logs the user in, stores the session value, deletes the account, re-insert the stored value in the cookiejar and re-tries to access an authentication required page.
 ## 6.3-broken-deauthentication/fix
 
-# 7. Cross-Site Scripting (xss)
-## 7-xss/code
+# 7. Cross Site Request Forgery (CSRF)
+## 7.1-csrf/code
+We add a requirement for authentication to the listing creation form.
+## 7.1-csrf/test
+We fire BURP/ZAP test for CSRF.
+## 7.1-csrf/fix
+We add a secret, but we leave it available for a malicious site to grab.
+## 7.2-csrf/fix
+We move to a secure way of handling the secret down.
+
+# 8. Cross-Site Scripting (xss)
+## 8-xss/code
 We add a user profile page, displaying user information. User info is inserted in the page directly, allowing for XSS.
-## 7-xss/test
+## 8-xss/test
 We fire BURP/ZAP test for XSS.
-## 7-xss/fix
+## 8-xss/fix
 We pass the values to the html in safer ways defined by the templating language.
 
-# 8. Broken Access Control
-## 8-broken-access-control/code
+# 9. Broken Access Control
+## 9-broken-access-control/code
 We add the ability to change own listings. We check for user to be authenticated, but not that user is owner of the listing.
-## 8-broken-access-control/test
+## 9-broken-access-control/test
 We add a unit test that adds 2 listings and 2 users, one owned by each. We test that each user can access it's own listing, but is not able to access other user's listing.
-## 8-broken-access-control/fix
+## 9-broken-access-control/fix
 We add access control to check that the user is allowed to edit the listing.
 
-# 9. XML External Entities (XXE)
-## 9-xxe/code
+# 10. XML External Entities (XXE)
+## 10-xxe/code
 We add an API to allow users to mass upload listings trough XML. We don't disallow external entities in the XML parser.
-## 9-xxe/test
+## 10-xxe/test
 We fire ZAP/BURP to test for XSS. 
-## 9-xxe/fix
+## 10-xxe/fix
 We configure XML parsers to be safe.
 
-# 10. Sensitive Data Exposure
-## 10-sensitive-data-exposure/code
+# 11. Sensitive Data Exposure
+## 11-sensitive-data-exposure/code
 We add an API endpoint to read the listings posted. We serialize the whole user object, exposing private user data and password hashes.
-## 10-sensitive-data-exposure/test
+## 11-sensitive-data-exposure/test
 We add a unit test that checks that only expected data ends up in the serialized object.
-## 10-sensitive-data-exposure/fix
+## 11-sensitive-data-exposure/fix
 We serialize only the data we require.

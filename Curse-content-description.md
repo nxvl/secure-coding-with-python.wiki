@@ -32,7 +32,7 @@ We use bcrypt instead.
 
 # 4. Weak account secrets
 ## 4-weak-account-secrets/code
-We send an email to the user to validate the email. We use the md5 hash of the user email as the validation token.
+We send an email to the user to validate the email. We use a base64 encoding of the user email and id as token.
 ## 4-weak-account-secrets/fix
 We use a cryptographic random generator for creating the token.
 
